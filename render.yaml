@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ayurvedic-books-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build:shared && npm run build -w @ayu/api
+    startCommand: node apps/api/dist/index.js
+    healthCheckPath: /health
+    disk: { name: uploads, mountPath: /var/data, sizeGB: 1 }   # persistent disk (paid plan) for QR/covers/screenshots
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: UPLOAD_DIR, value: /var/data/uploads }
+      - { key: PRIVATE_UPLOAD_DIR, value: /var/data/private-uploads }
+      - { key: ADMIN_ORIGIN, value: "https://admin.veil-agent.online" }
+      - { key: COOKIE_DOMAIN, value: ".veil-agent.online" }
+      - { key: PUBLIC_API_URL, value: "https://api.veil-agent.online" }
+      - { key: MONGODB_URI, sync: false }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: WA_ACCESS_TOKEN, sync: false }
+      - { key: WA_PHONE_NUMBER_ID, sync: false }
+      - { key: WA_VERIFY_TOKEN, sync: false }
+      - { key: WA_APP_SECRET, sync: false }
+      - { key: WA_UPDATE_TEMPLATE, sync: false }
